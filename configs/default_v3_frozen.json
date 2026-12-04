@@ -1,0 +1,107 @@
+{
+  "horizon": 30,
+  "dt": 0.1,
+  "gains": [
+    1.0,
+    1.0
+  ],
+  "process_noise": false,
+  "online_identification": false,
+  "correlations": [
+    0.35,
+    0.0
+  ],
+  "budgets": [
+    128,
+    256,
+    512,
+    768
+  ],
+  "workers": 6,
+  "maps_sha256": "e7f4eda7d717ffd5d5f08bcd2483dfbec29c0020b42d062563d96e9e18ca362b",
+  "method_optimizations": {
+    "内循环原始-对偶增广拉格朗日约束 PPO-MPPI": {
+      "steps": 15,
+      "learning_rate": 0.062,
+      "safety_temperature": 0.125,
+      "risk_limit": 0.014,
+      "penalty": 30,
+      "dual_step": 30,
+      "dual_cap": 20,
+      "gamma": 0.88,
+      "critical_clearance": 0.1,
+      "clip": 0.2,
+      "task_temperature": 2.1,
+      "dual_clearance_scale": 0.43
+    },
+    "安全优先切换式约束 PPO-MPPI": {
+      "steps": 3,
+      "learning_rate": 0.085,
+      "safety_temperature": 0.155,
+      "risk_limit": 0.035,
+      "penalty": 5,
+      "dual_step": 2,
+      "dual_cap": 20,
+      "gamma": 0.86,
+      "critical_clearance": 0.1,
+      "clip": 0.2,
+      "task_temperature": 2,
+      "dual_clearance_scale": 0
+    }
+  },
+  "map_variants": {
+    "高密直线阻挡随机圆林": 2,
+    "双级交错非凸阻挡陷阱": 0,
+    "窄廊连续穿桩障碍道": 0,
+    "高速多向封锁动态交叉场": 2
+  },
+  "calibration_rationale": {
+    "validation_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "freeze_note": "各动态方法沿用上一轮冻结参数。选择圆林和动态场方案二、双级口袋和穿桩方案零。",
+    "observed": "两种动态方法在全部四个高压场景与两个验证预算下均 5/5、零碰撞。口袋两种经典基线均 0/5，圆林三轮退火 4/5，穿桩和动态验证的两个经典基线均 5/5。"
+  },
+  "baselines": {
+    "普通 MPPI": {
+      "covariance": [
+        1.0
+      ],
+      "obstacle_weight": 3.25,
+      "collision_penalty": 150.0
+    },
+    "三轮退火 MPPI": {
+      "covariance": [
+        1.0,
+        0.5,
+        0.25
+      ],
+      "obstacle_weight": 3.25,
+      "collision_penalty": 150.0
+    },
+    "原静态加权单轮约束 PPO-MPPI": {
+      "covariance": [
+        1.0
+      ],
+      "obstacle_weight": 3.25,
+      "collision_penalty": 150.0,
+      "ppo_steps": 3
+    },
+    "MPPI + 单步 CBF": {
+      "covariance": [
+        1.0
+      ],
+      "obstacle_weight": 3.0,
+      "collision_penalty": 0.0,
+      "cbf_gamma": 0.35
+    }
+  },
+  "cbf_grid": [
+    81,
+    21
+  ]
+}
