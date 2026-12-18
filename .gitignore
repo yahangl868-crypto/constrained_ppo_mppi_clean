@@ -24,3 +24,6 @@ dist/
 ~$*
 .DS_Store
 Thumbs.db
+/.venv_mujoco/
+/mujoco_constrained_ppo_mppi/results/
+!/mujoco_constrained_ppo_mppi/assets/**/*.png

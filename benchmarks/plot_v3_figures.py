@@ -378,7 +378,8 @@ def setup_font(path):
         font = font_manager.FontProperties(fname=path).get_name()
     else:
         available = {item.name for item in font_manager.fontManager.ttflist}
-        preferences = ("Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "SimHei", "WenQuanYi Micro Hei")
+        preferences = ("Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "SimHei", "WenQuanYi Micro Hei",
+                       "Noto Sans CJK JP")  # Matplotlib may index only the first face of Ubuntu's Noto TTC.
         font = next((name for name in preferences if name in available), None)
         if font is None:
             raise RuntimeError("找不到中文字体。可安装 Noto Sans CJK，或用 --font 指定中文字体文件。")

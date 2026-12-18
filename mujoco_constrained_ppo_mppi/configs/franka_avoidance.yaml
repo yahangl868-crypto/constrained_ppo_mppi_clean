@@ -1,0 +1,86 @@
+physics:
+  timestep: 0.004
+  substeps: 15
+  geometry_stride: 5
+  table_z: -0.12
+calibration:
+  start: [-0.80, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+  goal: [0.80, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+task:
+  tracking: 2.5
+  terminal: 13.0
+  posture: 1.0
+  terminal_posture: 4.0
+  effort: 0.15
+  smoothness: 0.15
+  goal_tolerance: 0.055
+  posture_tolerance: 0.34
+  settle_velocity: 0.42
+  goal_proposal_radius: 1.15
+  goal_proposal_span: 0.85
+  goal_proposal_blend: 0.65
+  goal_proposal_min_noise: 0.20
+planner:
+  budget: 144
+  horizon: 25
+  knots: 5
+  noise_std: [0.36, 0.30, 0.29, 0.29, 0.26, 0.29, 0.24]
+  margin: 0.023
+  buffer_weight: 1800.0
+  collision_weight: 13.0
+  classic_temperature: 0.62
+  static_updates: 3
+  static_rate: 0.18
+  task_temperature: 0.8
+  safety_temperature: 0.17
+  critical_clearance: 0.018
+  risk_decay: 0.90
+  clip: 0.20
+  dual_updates: 15
+  dual_rate: 0.073
+  dual_risk_limit: 0.035
+  dual_penalty: 7.0
+  dual_step: 2.4
+  dual_cap: 20.0
+  switch_updates: 3
+  switch_rate: 0.17
+  switch_risk_limit: 0.075
+experiment:
+  seeds: [11, 12, 13]
+  max_steps: 125
+  goal_hold_steps: 3
+  reset_jitter: 0.004
+  backend: servo
+scenes:
+  - name: 肘腕分层箱柱通道
+    start: [-0.80, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+    goal: [0.80, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+    waypoints:
+      - [-0.74, -0.86, 0.0, -1.75, 0.0, 1.85, 0.65]
+      - [0.75, -0.86, 0.0, -1.75, 0.0, 1.85, 0.65]
+    obstacles:
+      - {type: box, center: [0.42, -0.045, 0.755], size: [0.050, 0.045, 0.075]}
+      - {type: cylinder, center: [0.53, 0.14, 0.70], size: [0.045, 0.135]}
+      - {type: sphere, center: [0.50, -0.18, 0.46], size: [0.055]}
+  - name: 交错高柱与悬箱夹缝
+    start: [-0.80, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+    goal: [0.80, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+    waypoints:
+      - [-0.80, -0.95, 0.0, -1.75, 0.0, 1.95, 0.65]
+      - [0.96, -0.95, 0.0, -1.75, 0.0, 1.95, 0.65]
+      - [0.96, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+    obstacles:
+      - {type: cylinder, center: [0.46, -0.145, 0.34], size: [0.048, 0.46]}
+      - {type: box, center: [0.38, 0.12, 0.79], size: [0.055, 0.055, 0.068]}
+      - {type: sphere, center: [0.28, -0.02, 0.50], size: [0.054]}
+  - name: 悬梁压顶与侧向绕柱
+    start: [-0.80, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+    goal: [0.80, -0.32, 0.0, -1.92, 0.0, 1.70, 0.65]
+    waypoints:
+      - [-0.78, 0.23, 0.0, -2.05, 0.0, 1.50, 0.65]
+      - [0.74, 0.23, 0.0, -2.05, 0.0, 1.50, 0.65]
+    obstacles:
+      - {type: box, center: [0.38, -0.06, 0.85], size: [0.10, 0.048, 0.055]}
+      - {type: box, center: [0.47, 0.127, 0.78], size: [0.05, 0.042, 0.068]}
+      - {type: cylinder, center: [0.75, 0.03, 0.28], size: [0.04, 0.24]}
+      - {type: sphere, center: [0.61, -0.25, 0.25], size: [0.05]}
